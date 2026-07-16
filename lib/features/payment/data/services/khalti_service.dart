@@ -26,7 +26,7 @@ class KhaltiService {
     final payConfig = khalti.KhaltiPayConfig(
       publicKey: publicKey,
       pidx: pidx,
-      environment: khalti.Environment.test, // TODO: (Khalti) Change to prod for live
+      environment: khalti.Environment.prod, // TODO: (Khalti) Change to .prod for live and switch .test for test mode
     );
 
     // Completer waits for the result
