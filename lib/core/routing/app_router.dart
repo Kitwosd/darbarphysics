@@ -119,10 +119,15 @@ final GoRouter appRouter = GoRouter(
     GoRoute(
       path: RoutePath.zoomWebView,
       name: RouteName.zoomWebView,
-      builder: (context, state) => ZoomWebViewPage(
-        zoomUrl:
-            'https://us04web.zoom.us/j/3117772972?pwd=oQOKC681rjGaeyA8ZiixJe8T2sW9pN.1',
-      ),
+      builder: (context, state) {
+        String zoomUrl;
+        if (state.extra is Map) {
+          zoomUrl = (state.extra as Map)['url'] as String;
+        } else {
+          zoomUrl = state.extra as String;
+        }
+        return ZoomWebViewPage(zoomUrl: zoomUrl);
+      },
     ),
     GoRoute(
       path: RoutePath.detailScreen,
